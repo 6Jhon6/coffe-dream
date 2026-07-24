@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom'
-import { ArrowRight, Coffee } from 'lucide-react'
+import { Link } from "react-router-dom";
+import { ArrowRight, Coffee } from "lucide-react";
 
 export default function Hero() {
   return (
@@ -19,13 +19,13 @@ export default function Hero() {
         </div>
 
         <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white tracking-tight">
-          Brew Your
-          <span className="block text-amber-400">Perfect Dream</span>
+          Prepara tu
+          <span className="block text-amber-400">Sueño perfecto</span>
         </h1>
 
         <p className="text-lg md:text-xl text-stone-400 max-w-2xl mx-auto leading-relaxed">
-          Artisanal coffee crafted with passion. From bean to cup,
-          every sip tells a story of quality and dedication.
+          Café artesanal preparado con pasión. Desde el grano hasta la taza,
+          cada sorbo cuenta una historia de calidad y dedicación.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -33,19 +33,19 @@ export default function Hero() {
             to="/products"
             className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-stone-950 px-8 py-4 rounded-xl font-semibold text-lg transition-all hover:scale-105"
           >
-            Explore Our Menu
+            Explora nuestro menú
             <ArrowRight className="w-5 h-5" />
           </Link>
           <Link
             to="/about"
             className="inline-flex items-center gap-2 border border-stone-700 hover:border-amber-500 text-stone-300 hover:text-amber-400 px-8 py-4 rounded-xl font-semibold text-lg transition-all"
           >
-            Our Story
+            Nuestra historia
           </Link>
         </div>
       </div>
 
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-stone-900 to-transparent" />
     </section>
-  )
+  );
 }

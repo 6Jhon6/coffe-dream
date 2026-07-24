@@ -199,7 +199,7 @@ export default function AdminPage() {
   }, []);
 
   async function handleDelete(id: string) {
-    if (!confirm("Are you sure you want to delete this product?")) return;
+    if (!confirm("¿Seguro que quieres eliminar este producto?")) return;
     await supabase.from("products").delete().eq("id", id);
     loadData();
   }
@@ -255,7 +255,7 @@ export default function AdminPage() {
       return;
     }
 
-    toast.success(editingId ? "Product updated" : "Product created");
+    toast.success(editingId ? "Producto actualizado" : "Producto creado");
     setSubmitting(false);
     closeForm();
     loadData();
@@ -268,9 +268,12 @@ export default function AdminPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-white">Admin Dashboard</h1>
+            <h1 className="text-3xl font-bold text-white">
+              Panel de administración
+            </h1>
             <p className="text-stone-400 mt-1">
-              Manage products, monitor users and review sales activity
+              Gestiona productos, supervisa usuarios y revisa la actividad de
+              ventas
             </p>
           </div>
           <button
@@ -278,14 +281,14 @@ export default function AdminPage() {
             className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-stone-950 px-5 py-3 rounded-xl font-semibold transition-all"
           >
             <Plus className="w-5 h-5" />
-            Add Product
+            Agregar producto
           </button>
         </div>
 
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4 mb-8">
           <div className="rounded-2xl border border-stone-700/50 bg-stone-800/30 p-5">
             <div className="flex items-center justify-between text-stone-400">
-              <span>Products</span>
+              <span>Productos</span>
               <PackageCheck className="w-5 h-5 text-amber-400" />
             </div>
             <p className="mt-4 text-3xl font-semibold text-white">
@@ -294,7 +297,7 @@ export default function AdminPage() {
           </div>
           <div className="rounded-2xl border border-stone-700/50 bg-stone-800/30 p-5">
             <div className="flex items-center justify-between text-stone-400">
-              <span>Users</span>
+              <span>Usuarios</span>
               <Users className="w-5 h-5 text-amber-400" />
             </div>
             <p className="mt-4 text-3xl font-semibold text-white">
@@ -303,7 +306,7 @@ export default function AdminPage() {
           </div>
           <div className="rounded-2xl border border-stone-700/50 bg-stone-800/30 p-5">
             <div className="flex items-center justify-between text-stone-400">
-              <span>Orders</span>
+              <span>Pedidos</span>
               <ShoppingBag className="w-5 h-5 text-amber-400" />
             </div>
             <p className="mt-4 text-3xl font-semibold text-white">
@@ -312,11 +315,11 @@ export default function AdminPage() {
           </div>
           <div className="rounded-2xl border border-stone-700/50 bg-stone-800/30 p-5">
             <div className="flex items-center justify-between text-stone-400">
-              <span>Revenue</span>
+              <span>Ingresos</span>
               <DollarSign className="w-5 h-5 text-amber-400" />
             </div>
             <p className="mt-4 text-3xl font-semibold text-white">
-              ${totalRevenue.toFixed(2)}
+              S/ {totalRevenue.toFixed(2)}
             </p>
           </div>
         </div>
@@ -326,7 +329,7 @@ export default function AdminPage() {
             <div className="bg-stone-900 rounded-2xl border border-stone-700 w-full max-w-lg max-h-[90vh] overflow-y-auto">
               <div className="flex items-center justify-between p-6 border-b border-stone-800">
                 <h2 className="text-xl font-semibold text-white">
-                  {editingId ? "Edit Product" : "New Product"}
+                  {editingId ? "Editar producto" : "Nuevo producto"}
                 </h2>
                 <button
                   onClick={closeForm}
@@ -339,7 +342,7 @@ export default function AdminPage() {
               <form onSubmit={handleSubmit} className="p-6 space-y-5">
                 <div>
                   <label className="block text-sm font-medium text-stone-300 mb-2">
-                    Name
+                    Nombre
                   </label>
                   <input
                     required
@@ -353,7 +356,7 @@ export default function AdminPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-stone-300 mb-2">
-                    Description
+                    Descripción
                   </label>
                   <textarea
                     value={form.description}
@@ -368,7 +371,7 @@ export default function AdminPage() {
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-stone-300 mb-2">
-                      Price
+                      Precio
                     </label>
                     <input
                       type="number"
@@ -400,7 +403,7 @@ export default function AdminPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-stone-300 mb-2">
-                    Image
+                    Imagen
                   </label>
                   <div className="flex items-start gap-4">
                     {imagePreview && (
@@ -423,9 +426,7 @@ export default function AdminPage() {
                         onClick={() => fileInputRef.current?.click()}
                         className="w-full px-4 py-3 bg-stone-800 border border-stone-700 rounded-xl text-stone-300 hover:text-white transition-colors text-left"
                       >
-                        {imageFile
-                          ? imageFile.name
-                          : "Choose image..."}
+                        {imageFile ? imageFile.name : "Elegir imagen..."}
                       </button>
                       {imageFile && (
                         <button
@@ -440,7 +441,7 @@ export default function AdminPage() {
                           }}
                           className="mt-2 text-sm text-red-400 hover:text-red-300"
                         >
-                          Remove
+                          Eliminar
                         </button>
                       )}
                     </div>
@@ -449,7 +450,7 @@ export default function AdminPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-stone-300 mb-2">
-                    Category
+                    Categoría
                   </label>
                   <select
                     value={form.category_id}
@@ -458,7 +459,7 @@ export default function AdminPage() {
                     }
                     className="w-full px-4 py-3 bg-stone-800 border border-stone-700 rounded-xl text-white focus:outline-none focus:border-amber-500"
                   >
-                    <option value="">No category</option>
+                    <option value="">Sin categoría</option>
                     {categories.map((cat) => (
                       <option key={cat.id} value={cat.id}>
                         {cat.name}
@@ -476,7 +477,7 @@ export default function AdminPage() {
                     }
                     className="w-4 h-4 rounded border-stone-700 bg-stone-800 text-amber-500 focus:ring-amber-500"
                   />
-                  Featured product
+                  Producto destacado
                 </label>
 
                 <button
@@ -486,12 +487,12 @@ export default function AdminPage() {
                 >
                   <Save className="w-5 h-5" />
                   {uploading
-                    ? "Uploading image..."
+                    ? "Subiendo imagen..."
                     : submitting
-                      ? "Saving..."
+                      ? "Guardando..."
                       : editingId
-                        ? "Update Product"
-                        : "Create Product"}
+                        ? "Actualizar producto"
+                        : "Crear producto"}
                 </button>
               </form>
             </div>
@@ -504,16 +505,16 @@ export default function AdminPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="text-xl font-semibold text-white">
-                    Sales report by day
+                    Reporte de ventas por día
                   </h2>
                   <p className="text-sm text-stone-400 mt-1">
-                    Revenue and order count for each day
+                    Ingresos y cantidad de pedidos por día
                   </p>
                 </div>
                 <div className="flex items-center gap-2 text-amber-400">
                   <TrendingUp className="w-5 h-5" />
                   <span className="font-medium">
-                    {completedOrders} completed
+                    {completedOrders} completados
                   </span>
                 </div>
               </div>
@@ -521,7 +522,7 @@ export default function AdminPage() {
               <div className="mt-6 space-y-4">
                 {salesReport.length === 0 ? (
                   <div className="rounded-xl border border-dashed border-stone-700 py-10 text-center text-stone-500">
-                    No sales yet
+                    Aún no hay ventas
                   </div>
                 ) : (
                   salesReport.map((day) => (
@@ -549,7 +550,7 @@ export default function AdminPage() {
                         />
                       </div>
                       <div className="mt-2 text-sm text-stone-500">
-                        {day.orders} order{day.orders === 1 ? "" : "s"}
+                        {day.orders} pedido{day.orders === 1 ? "" : "s"}
                       </div>
                     </div>
                   ))
@@ -561,10 +562,10 @@ export default function AdminPage() {
               <div className="flex items-center justify-between px-6 py-5 border-b border-stone-700/60">
                 <div>
                   <h2 className="text-xl font-semibold text-white">
-                    Product management
+                    Gestión de productos
                   </h2>
                   <p className="text-sm text-stone-400 mt-1">
-                    Edit and remove catalog items
+                    Edita y elimina artículos del catálogo
                   </p>
                 </div>
               </div>
@@ -576,7 +577,7 @@ export default function AdminPage() {
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search products by name, category or price..."
+                    placeholder="Buscar productos por nombre, categoría o precio..."
                     className="w-full pl-10 pr-4 py-2.5 bg-stone-800 border border-stone-700 rounded-xl text-white text-sm focus:outline-none focus:border-amber-500 placeholder-stone-500"
                   />
                 </div>
@@ -587,19 +588,19 @@ export default function AdminPage() {
                   <thead>
                     <tr className="border-b border-stone-700">
                       <th className="text-left p-4 text-stone-400 font-medium text-sm">
-                        Product
+                        Producto
                       </th>
                       <th className="text-left p-4 text-stone-400 font-medium text-sm hidden md:table-cell">
-                        Category
+                        Categoría
                       </th>
                       <th className="text-left p-4 text-stone-400 font-medium text-sm">
-                        Price
+                        Precio
                       </th>
                       <th className="text-left p-4 text-stone-400 font-medium text-sm hidden sm:table-cell">
                         Stock
                       </th>
                       <th className="text-right p-4 text-stone-400 font-medium text-sm">
-                        Actions
+                        Acciones
                       </th>
                     </tr>
                   </thead>
@@ -625,7 +626,7 @@ export default function AdminPage() {
                           {p.categories?.name || "-"}
                         </td>
                         <td className="p-4 text-amber-400 font-semibold">
-                          ${p.price.toFixed(2)}
+                          S/ {p.price.toFixed(2)}
                         </td>
                         <td className="p-4 text-stone-400 hidden sm:table-cell">
                           {p.stock}
@@ -635,14 +636,14 @@ export default function AdminPage() {
                             <button
                               onClick={() => openEdit(p)}
                               className="p-2 text-stone-400 hover:text-amber-400 transition-colors"
-                              aria-label="Edit product"
+                              aria-label="Editar producto"
                             >
                               <Edit className="w-4 h-4" />
                             </button>
                             <button
                               onClick={() => handleDelete(p.id)}
                               className="p-2 text-stone-400 hover:text-red-400 transition-colors"
-                              aria-label="Delete product"
+                              aria-label="Eliminar producto"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
@@ -658,15 +659,15 @@ export default function AdminPage() {
                 <div className="text-center py-16 text-stone-500">
                   <p className="text-lg">
                     {products.length === 0
-                      ? "No products yet"
-                      : "No products match your search"}
+                      ? "Aún no hay productos"
+                      : "No hay productos que coincidan con tu búsqueda"}
                   </p>
                   {products.length === 0 && (
                     <button
                       onClick={openCreate}
                       className="mt-4 text-amber-400 hover:text-amber-300 font-medium"
                     >
-                      Create your first product
+                      Crea tu primer producto
                     </button>
                   )}
                 </div>
@@ -679,9 +680,9 @@ export default function AdminPage() {
               <div className="flex items-center gap-3 mb-5">
                 <Users className="w-6 h-6 text-amber-400" />
                 <div>
-                  <h2 className="text-xl font-semibold text-white">Users</h2>
+                  <h2 className="text-xl font-semibold text-white">Usuarios</h2>
                   <p className="text-sm text-stone-400 mt-1">
-                    Registered accounts and roles
+                    Cuentas registradas y roles
                   </p>
                 </div>
               </div>
@@ -694,10 +695,10 @@ export default function AdminPage() {
                   >
                     <div>
                       <p className="text-white font-medium">
-                        {user.full_name || user.email || "Unnamed user"}
+                        {user.full_name || user.email || "Usuario sin nombre"}
                       </p>
                       <p className="text-sm text-stone-400">
-                        {user.email || "No email registered"}
+                        {user.email || "Sin correo registrado"}
                       </p>
                     </div>
                     <span className="rounded-full border border-stone-600 px-3 py-1 text-xs font-medium uppercase tracking-wide text-stone-300">
@@ -713,10 +714,10 @@ export default function AdminPage() {
                 <ShoppingBag className="w-6 h-6 text-amber-400" />
                 <div>
                   <h2 className="text-xl font-semibold text-white">
-                    Recent purchases
+                    Compras recientes
                   </h2>
                   <p className="text-sm text-stone-400 mt-1">
-                    Latest orders and purchased items
+                    Últimos pedidos y artículos comprados
                   </p>
                 </div>
               </div>
@@ -742,7 +743,7 @@ export default function AdminPage() {
                           <p className="text-white font-medium">
                             {customer?.full_name ||
                               customer?.email ||
-                              "Customer"}
+                              "Cliente"}
                           </p>
                           <p className="text-sm text-stone-400">
                             {new Date(order.created_at).toLocaleDateString(
@@ -762,11 +763,11 @@ export default function AdminPage() {
                         </span>
                       </div>
                       <p className="mt-2 text-sm text-stone-400">
-                        {itemSummary || "No items registered"}
+                        {itemSummary || "Sin artículos registrados"}
                       </p>
                       <div className="mt-3 flex items-center justify-between border-t border-stone-700/70 pt-3 text-sm">
                         <span className="text-stone-500">
-                          {order.order_items?.length || 0} item(s)
+                          {order.order_items?.length || 0} artículo(s)
                         </span>
                         <span className="text-amber-400 font-semibold">
                           ${Number(order.total || 0).toFixed(2)}

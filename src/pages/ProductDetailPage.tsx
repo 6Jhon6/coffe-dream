@@ -1,60 +1,63 @@
-import { useEffect, useState } from 'react'
-import { useParams, Link } from 'react-router-dom'
-import { supabase } from '../../utils/supabase'
-import type { Product } from '../types'
-import { useCart } from '../context/CartContext'
-import ProductCard from '../components/ProductCard'
-import LoadingSpinner from '../components/LoadingSpinner'
-import { ShoppingCart, Minus, Plus, ArrowLeft } from 'lucide-react'
+import { useEffect, useState } from "react";
+import { useParams, Link } from "react-router-dom";
+import { supabase } from "../../utils/supabase";
+import type { Product } from "../types";
+import { useCart } from "../context/CartContext";
+import ProductCard from "../components/ProductCard";
+import LoadingSpinner from "../components/LoadingSpinner";
+import { ShoppingCart, Minus, Plus, ArrowLeft } from "lucide-react";
 
 export default function ProductDetailPage() {
-  const { id } = useParams<{ id: string }>()
-  const { addItem } = useCart()
-  const [product, setProduct] = useState<Product | null>(null)
-  const [related, setRelated] = useState<Product[]>([])
-  const [quantity, setQuantity] = useState(1)
-  const [loading, setLoading] = useState(true)
+  const { id } = useParams<{ id: string }>();
+  const { addItem } = useCart();
+  const [product, setProduct] = useState<Product | null>(null);
+  const [related, setRelated] = useState<Product[]>([]);
+  const [quantity, setQuantity] = useState(1);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!id) return
-    setLoading(true)
+    if (!id) return;
+    setLoading(true);
     supabase
-      .from('products')
-      .select('*, categories(*)')
-      .eq('id', id)
+      .from("products")
+      .select("*, categories(*)")
+      .eq("id", id)
       .single()
       .then(({ data }) => {
         if (data) {
-          const p = data as unknown as Product
-          setProduct(p)
+          const p = data as unknown as Product;
+          setProduct(p);
           supabase
-            .from('products')
-            .select('*, categories(*)')
-            .eq('category_id', p.category_id)
-            .neq('id', id)
+            .from("products")
+            .select("*, categories(*)")
+            .eq("category_id", p.category_id)
+            .neq("id", id)
             .limit(4)
             .then(({ data: relatedData }) => {
-              if (relatedData) setRelated(relatedData as unknown as Product[])
-            })
+              if (relatedData) setRelated(relatedData as unknown as Product[]);
+            });
         }
-        setLoading(false)
-      })
-  }, [id])
+        setLoading(false);
+      });
+  }, [id]);
 
-  if (loading) return <LoadingSpinner className="h-96" />
+  if (loading) return <LoadingSpinner className="h-96" />;
 
   if (!product) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
-        <p className="text-stone-400 text-lg">Product not found</p>
-        <Link to="/products" className="text-amber-400 hover:text-amber-300 font-medium">
-          Back to products
+        <p className="text-stone-400 text-lg">No se encontró el producto</p>
+        <Link
+          to="/products"
+          className="text-amber-400 hover:text-amber-300 font-medium"
+        >
+          Volver a productos
         </Link>
       </div>
-    )
+    );
   }
 
-  const price = product.price * quantity
+  const price = product.price * quantity;
 
   return (
     <div className="min-h-screen py-12">
@@ -64,13 +67,13 @@ export default function ProductDetailPage() {
           className="inline-flex items-center gap-2 text-stone-400 hover:text-amber-400 transition-colors mb-8"
         >
           <ArrowLeft className="w-4 h-4" />
-          Back to Products
+          Volver a productos
         </Link>
 
         <div className="grid md:grid-cols-2 gap-12 mb-20">
           <div className="aspect-square rounded-3xl overflow-hidden bg-stone-800">
             <img
-              src={product.image_url || ''}
+              src={product.image_url || ""}
               alt={product.name}
               className="w-full h-full object-cover"
             />
@@ -92,16 +95,16 @@ export default function ProductDetailPage() {
             </p>
 
             <div className="text-3xl font-bold text-amber-400">
-              ${product.price.toFixed(2)}
+              S/ {product.price.toFixed(2)}
             </div>
 
             <div className="flex items-center gap-4">
-              <span className="text-stone-300 font-medium">Quantity:</span>
+              <span className="text-stone-300 font-medium">Cantidad:</span>
               <div className="flex items-center gap-3 bg-stone-800 rounded-xl p-1">
                 <button
-                  onClick={() => setQuantity(q => Math.max(1, q - 1))}
+                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                   className="p-2 rounded-lg hover:bg-stone-700 text-stone-300 transition-colors"
-                  aria-label="Decrease quantity"
+                  aria-label="Disminuir cantidad"
                 >
                   <Minus className="w-4 h-4" />
                 </button>
@@ -109,9 +112,9 @@ export default function ProductDetailPage() {
                   {quantity}
                 </span>
                 <button
-                  onClick={() => setQuantity(q => q + 1)}
+                  onClick={() => setQuantity((q) => q + 1)}
                   className="p-2 rounded-lg hover:bg-stone-700 text-stone-300 transition-colors"
-                  aria-label="Increase quantity"
+                  aria-label="Aumentar cantidad"
                 >
                   <Plus className="w-4 h-4" />
                 </button>
@@ -119,7 +122,10 @@ export default function ProductDetailPage() {
             </div>
 
             <div className="text-lg text-stone-400">
-              Total: <span className="text-amber-400 font-bold">${price.toFixed(2)}</span>
+              Total:{" "}
+              <span className="text-amber-400 font-bold">
+                S/ {price.toFixed(2)}
+              </span>
             </div>
 
             <button
@@ -127,7 +133,7 @@ export default function ProductDetailPage() {
               className="inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-stone-950 px-8 py-4 rounded-xl font-semibold text-lg transition-all hover:scale-105"
             >
               <ShoppingCart className="w-5 h-5" />
-              Add to Cart
+              Agregar al carrito
             </button>
           </div>
         </div>
@@ -135,10 +141,10 @@ export default function ProductDetailPage() {
         {related.length > 0 && (
           <div>
             <h2 className="text-2xl font-bold text-white mb-8">
-              You May Also Like
+              También te puede interesar
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {related.map(p => (
+              {related.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}
             </div>
@@ -146,5 +152,5 @@ export default function ProductDetailPage() {
         )}
       </div>
     </div>
-  )
+  );
 }

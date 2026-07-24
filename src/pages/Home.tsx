@@ -1,47 +1,47 @@
-import { useEffect, useState } from 'react'
-import { supabase } from '../../utils/supabase'
-import type { Product } from '../types'
-import Hero from '../components/Hero'
-import ProductCard from '../components/ProductCard'
-import { Link } from 'react-router-dom'
-import { ArrowRight, Star, Truck, Coffee, Shield } from 'lucide-react'
+import { useEffect, useState } from "react";
+import { supabase } from "../../utils/supabase";
+import type { Product } from "../types";
+import Hero from "../components/Hero";
+import ProductCard from "../components/ProductCard";
+import { Link } from "react-router-dom";
+import { ArrowRight, Star, Truck, Coffee, Shield } from "lucide-react";
 
 const features = [
   {
     icon: Coffee,
-    title: 'Premium Beans',
-    description: 'Sourced from the finest farms worldwide',
+    title: "Café premium",
+    description: "Seleccionado de las mejores fincas del mundo",
   },
   {
     icon: Star,
-    title: 'Expert Roasting',
-    description: 'Small-batch roasted for perfect flavor',
+    title: "Tostado experto",
+    description: "Tostado en pequeñas tandas para un sabor perfecto",
   },
   {
     icon: Truck,
-    title: 'Fast Delivery',
-    description: 'Free delivery on orders over $20',
+    title: "Entrega rápida",
+    description: "Envío gratis en pedidos mayores a $20",
   },
   {
     icon: Shield,
-    title: 'Quality Guarantee',
-    description: 'Not happy? We will make it right',
+    title: "Garantía de calidad",
+    description: "¿No estás satisfecho? Lo solucionamos",
   },
-]
+];
 
 export default function Home() {
-  const [featured, setFeatured] = useState<Product[]>([])
+  const [featured, setFeatured] = useState<Product[]>([]);
 
   useEffect(() => {
     supabase
-      .from('products')
-      .select('*, categories(*)')
-      .eq('featured', true)
+      .from("products")
+      .select("*, categories(*)")
+      .eq("featured", true)
       .limit(4)
       .then(({ data }) => {
-        if (data) setFeatured(data as unknown as Product[])
-      })
-  }, [])
+        if (data) setFeatured(data as unknown as Product[]);
+      });
+  }, []);
 
   return (
     <div>
@@ -52,19 +52,20 @@ export default function Home() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <span className="text-amber-400 font-medium text-sm tracking-widest uppercase">
-              Why Choose Us
+              ¿Por qué elegirnos?
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-white mt-3">
-              Crafted to Perfection
+              Elaborado con perfección
             </h2>
             <p className="text-stone-400 mt-4 max-w-xl mx-auto">
-              Every cup tells a story of quality, passion, and dedication to the art of coffee.
+              Cada taza cuenta una historia de calidad, pasión y dedicación al
+              arte del café.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {features.map(f => {
-              const Icon = f.icon
+            {features.map((f) => {
+              const Icon = f.icon;
               return (
                 <div
                   key={f.title}
@@ -76,7 +77,7 @@ export default function Home() {
                   <h3 className="text-white font-semibold mb-2">{f.title}</h3>
                   <p className="text-stone-400 text-sm">{f.description}</p>
                 </div>
-              )
+              );
             })}
           </div>
         </div>
@@ -88,23 +89,23 @@ export default function Home() {
             <div className="flex items-end justify-between mb-12">
               <div>
                 <span className="text-amber-400 font-medium text-sm tracking-widest uppercase">
-                  Featured
+                  Destacados
                 </span>
                 <h2 className="text-3xl md:text-4xl font-bold text-white mt-3">
-                  Popular Products
+                  Productos populares
                 </h2>
               </div>
               <Link
                 to="/products"
                 className="hidden sm:inline-flex items-center gap-2 text-amber-400 hover:text-amber-300 font-medium transition-colors"
               >
-                View All
+                Ver todo
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {featured.map(p => (
+              {featured.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}
             </div>
@@ -114,7 +115,7 @@ export default function Home() {
                 to="/products"
                 className="inline-flex items-center gap-2 text-amber-400 hover:text-amber-300 font-medium"
               >
-                View All Products
+                Ver todos los productos
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -128,16 +129,17 @@ export default function Home() {
             <div className="absolute inset-0 bg-gradient-to-r from-amber-600 to-amber-800" />
             <div className="relative px-8 py-16 md:py-24 text-center">
               <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
-                Ready for the Perfect Cup?
+                ¿Listo para la taza perfecta?
               </h2>
               <p className="text-amber-100 text-lg max-w-xl mx-auto mb-8">
-                Join our community of coffee lovers and get 10% off your first order.
+                Únete a nuestra comunidad de amantes del café y obtén 10% de
+                descuento en tu primer pedido.
               </p>
               <Link
                 to="/products"
                 className="inline-flex items-center gap-2 bg-white text-amber-800 px-8 py-4 rounded-xl font-semibold text-lg hover:bg-amber-50 transition-all hover:scale-105"
               >
-                Order Now
+                Pedir ahora
                 <ArrowRight className="w-5 h-5" />
               </Link>
             </div>
@@ -145,5 +147,5 @@ export default function Home() {
         </div>
       </section>
     </div>
-  )
+  );
 }

@@ -1,4 +1,4 @@
-import { Coffee, Mail, MapPin, Phone } from 'lucide-react'
+import { Coffee, Mail, MapPin, Phone } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -11,22 +11,40 @@ export default function Footer() {
               Coffee Dream
             </div>
             <p className="text-stone-400 text-sm leading-relaxed">
-              Crafting the perfect cup since 2024. Artisanal coffee blends
-              made with passion, served with a smile.
+              Elaboramos la taza perfecta desde 2024. Mezclas de café artesanal
+              hechas con pasión y servidas con una sonrisa.
             </p>
           </div>
 
           <div className="space-y-4">
-            <h3 className="text-white font-semibold">Quick Links</h3>
+            <h3 className="text-white font-semibold">Enlaces rápidos</h3>
             <ul className="space-y-2 text-sm text-stone-400">
-              <li><a href="/" className="hover:text-amber-400 transition-colors">Home</a></li>
-              <li><a href="/products" className="hover:text-amber-400 transition-colors">Products</a></li>
-              <li><a href="/about" className="hover:text-amber-400 transition-colors">About Us</a></li>
+              <li>
+                <a href="/" className="hover:text-amber-400 transition-colors">
+                  Inicio
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/products"
+                  className="hover:text-amber-400 transition-colors"
+                >
+                  Productos
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/about"
+                  className="hover:text-amber-400 transition-colors"
+                >
+                  Nosotros
+                </a>
+              </li>
             </ul>
           </div>
 
           <div className="space-y-4">
-            <h3 className="text-white font-semibold">Contact</h3>
+            <h3 className="text-white font-semibold">Contacto</h3>
             <ul className="space-y-2 text-sm text-stone-400">
               <li className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-amber-400" />
@@ -45,9 +63,10 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-stone-800 mt-8 pt-8 text-center text-stone-500 text-sm">
-          &copy; {new Date().getFullYear()} Coffee Dream. All rights reserved.
+          &copy; {new Date().getFullYear()} Coffee Dream. Todos los derechos
+          reservados.
         </div>
       </div>
     </footer>
-  )
+  );
 }
